@@ -100,12 +100,20 @@
   .footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 6px; }
   .error { text-align: center; padding: 40px 16px; color: #b00020; }
   [hidden] { display: none !important; }
+  .gear {
+    position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 14px;
+    width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.85); box-shadow: 0 2px 10px rgba(20,30,60,.15);
+    font-size: 18px; opacity: .55; transition: opacity .15s;
+  }
+  .gear:hover, .gear:active { opacity: 1; }
 </style>
 </head>
 <body>
 <main class="wrap" id="app">
   <p class="footer">جاري التحميل…</p>
 </main>
+<button class="gear" id="gear" aria-label="إدارة الصفحة" title="إدارة">⚙️</button>
 
 <script>
 /* ============ المنطق — مش محتاج تعدل هنا ============ */
@@ -246,6 +254,15 @@
       app.appendChild(card);
     }
   }
+
+  /* زرار الترس: بيحمّل لوحة الإدارة (admin.js) أول ما يتضغط */
+  document.getElementById("gear").addEventListener("click", function () {
+    if (window.BazarAdmin) return window.BazarAdmin.open();
+    var s = document.createElement("script");
+    s.src = "admin.js?v=1";
+    s.onload = function () { window.BazarAdmin.open(); };
+    document.head.appendChild(s);
+  });
 
   fetch("data.json", { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
