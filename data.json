@@ -1,0 +1,30 @@
+{
+  "name": "بازار العالمى",
+  "tagline": "ELEGANCE",
+  "logo": "logo.png",
+  "primaryColor": "#B58A2A",
+  "countryCode": "20",
+  "whatsappMessage": "السلام عليكم، عايز أستفسر",
+
+  "phones": [
+    { "label": "موبايل / واتساب", "number": "01559911824", "whatsapp": true },
+    { "label": "تليفون أرضي", "number": "035833660", "whatsapp": false },
+    { "label": "تليفون أرضي", "number": "035850262", "whatsapp": false }
+  ],
+
+  "facebook": "https://www.facebook.com/share/1ZwYiza7eD/",
+
+  "extraLinks": [],
+
+  "address": {
+    "text": "217 شارع عبدالسلام عارف، لوران، على الترام",
+    "mapsUrl": ""
+  },
+
+  "menu": {
+    "title": "المنيو",
+    "currency": "ج.م",
+    "images": [],
+    "categories": []
+  }
+}

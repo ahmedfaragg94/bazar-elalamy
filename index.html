@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جاري التحميل…</title>
+<meta name="theme-color" content="#E63946">
+<style>
+  /* ============ التصميم — مش محتاج تعدل هنا ============ */
+  :root {
+    --primary: #E63946;          /* بيتغير تلقائي من data.json */
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1d2330;
+    --muted: #6b7385;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 70%),
+      var(--bg);
+    min-height: 100vh;
+    padding: 28px 16px calc(36px + env(safe-area-inset-bottom));
+    line-height: 1.6;
+  }
+  .wrap { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+  /* الهيدر */
+  .header { text-align: center; padding: 6px 0 10px; }
+  .logo {
+    width: 112px; height: 112px; border-radius: 50%;
+    object-fit: cover; background: var(--card);
+    border: 4px solid var(--card);
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--primary) 35%, transparent);
+    display: block; margin: 0 auto 14px;
+  }
+  .logo-fallback {
+    width: 112px; height: 112px; border-radius: 50%;
+    background: var(--primary); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; font-weight: 800; margin: 0 auto 14px;
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  h1 { font-size: 1.6rem; font-weight: 800; }
+  .tagline { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+
+  /* الكروت */
+  .card {
+    background: var(--card); border-radius: var(--radius);
+    padding: 16px; box-shadow: 0 2px 14px rgba(20, 30, 60, .06);
+  }
+  .card h2 { font-size: 1rem; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+
+  /* الأزرار */
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 14px; border-radius: 14px; border: 0;
+    font: inherit; font-weight: 700; font-size: 1rem;
+    text-decoration: none; cursor: pointer; transition: transform .12s, filter .12s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn:hover { filter: brightness(1.05); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-wa { background: #25D366; color: #fff; }
+  .btn-fb { background: #1877F2; color: #fff; }
+  .btn-map { background: color-mix(in srgb, var(--primary) 12%, #fff); color: var(--primary); }
+  .btn-soft { background: #eef0f4; color: var(--text); }
+
+  /* الأرقام */
+  .phone { padding: 12px 0; border-top: 1px solid #eef0f4; }
+  .phone:first-of-type { border-top: 0; padding-top: 0; }
+  .phone:last-child { padding-bottom: 0; }
+  .phone-info { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 8px; }
+  .phone-label { font-weight: 700; }
+  .phone-num { color: var(--muted); direction: ltr; unicode-bidi: embed; font-variant-numeric: tabular-nums; }
+  .phone-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+
+  .address-text { margin-bottom: 12px; font-weight: 600; }
+  .links { display: flex; flex-direction: column; gap: 10px; }
+
+  /* المنيو */
+  .menu-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .menu-gallery a { display: block; border-radius: 12px; overflow: hidden; aspect-ratio: 1; background: #eef0f4; }
+  .menu-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .menu-cat { margin-top: 14px; }
+  .menu-cat:first-of-type { margin-top: 0; }
+  .menu-cat h3 {
+    font-size: 1.05rem; color: var(--primary);
+    padding-bottom: 6px; margin-bottom: 4px; border-bottom: 2px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+  .item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #e3e6ec; }
+  .item:last-child { border-bottom: 0; }
+  .item-name { font-weight: 700; }
+  .item-desc { color: var(--muted); font-size: .88rem; }
+  .item-price { font-weight: 800; white-space: nowrap; color: var(--primary); }
+
+  .footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 6px; }
+  .error { text-align: center; padding: 40px 16px; color: #b00020; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <p class="footer">جاري التحميل…</p>
+</main>
+
+<script>
+/* ============ المنطق — مش محتاج تعدل هنا ============ */
+(function () {
+  "use strict";
+
+  const app = document.getElementById("app");
+
+  /** إنشاء عنصر بسرعة (textContent بس — آمن من الحقن) */
+  function el(tag, opts, children) {
+    const node = document.createElement(tag);
+    opts = opts || {};
+    if (opts.class) node.className = opts.class;
+    if (opts.text != null) node.textContent = opts.text;
+    if (opts.href) node.href = opts.href;
+    if (opts.external) { node.target = "_blank"; node.rel = "noopener noreferrer"; }
+    (children || []).forEach(c => c && node.appendChild(c));
+    return node;
+  }
+
+  /** تحويل الرقم المحلي لدولي: 01012345678 -> 201012345678 */
+  function toIntl(number, cc) {
+    let d = String(number).replace(/\D/g, "");
+    if (d.startsWith("00")) d = d.slice(2);
+    else if (d.startsWith("0")) d = String(cc || "20") + d.slice(1);
+    return d;
+  }
+
+  function safeUrl(u) {
+    return /^https?:\/\//i.test(u || "") ? u : "";
+  }
+
+  function render(d) {
+    app.textContent = "";
+
+    // العنوان واللون
+    document.title = d.name || "صفحة المنشأة";
+    if (d.primaryColor) {
+      document.documentElement.style.setProperty("--primary", d.primaryColor);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", d.primaryColor);
+    }
+
+    /* 1) الهيدر + اللوجو */
+    const header = el("header", { class: "header" });
+    const initial = (d.name || "؟").trim().charAt(0);
+    const fallback = el("div", { class: "logo-fallback", text: initial });
+    if (d.logo) {
+      const img = el("img", { class: "logo" });
+      img.alt = d.name || "";
+      img.src = d.logo;
+      img.onerror = () => img.replaceWith(fallback);   // لو الصورة مش موجودة
+      header.appendChild(img);
+    } else {
+      header.appendChild(fallback);
+    }
+    header.appendChild(el("h1", { text: d.name || "" }));
+    if (d.tagline) header.appendChild(el("p", { class: "tagline", text: d.tagline }));
+    app.appendChild(header);
+
+    /* 2) الأرقام: اتصال + واتساب */
+    const phones = (d.phones || []).filter(p => p && p.number);
+    if (phones.length) {
+      const card = el("section", { class: "card" }, [el("h2", { text: "📞 تواصل معنا" })]);
+      phones.forEach(p => {
+        const intl = toIntl(p.number, d.countryCode);
+        const actions = el("div", { class: "phone-actions" }, [
+          el("a", { class: "btn btn-primary", href: "tel:+" + intl, text: "📞 اتصال" })
+        ]);
+        if (p.whatsapp !== false) {
+          const msg = d.whatsappMessage ? "?text=" + encodeURIComponent(d.whatsappMessage) : "";
+          actions.appendChild(
+            el("a", { class: "btn btn-wa", href: "https://wa.me/" + intl + msg, external: true, text: "💬 واتساب" })
+          );
+        }
+        card.appendChild(el("div", { class: "phone" }, [
+          el("div", { class: "phone-info" }, [
+            el("span", { class: "phone-label", text: p.label || "" }),
+            el("span", { class: "phone-num", text: p.number })
+          ]),
+          actions
+        ]));
+      });
+      app.appendChild(card);
+    }
+
+    /* 3) فيسبوك + روابط إضافية */
+    const links = el("section", { class: "links" });
+    const fb = safeUrl(d.facebook);
+    if (fb) links.appendChild(el("a", { class: "btn btn-fb", href: fb, external: true, text: "👍 صفحتنا على فيسبوك" }));
+    (d.extraLinks || []).forEach(l => {
+      const u = safeUrl(l && l.url);
+      if (u) links.appendChild(el("a", { class: "btn btn-soft", href: u, external: true, text: ((l.icon || "🔗") + " " + (l.label || "")).trim() }));
+    });
+    if (links.children.length) app.appendChild(links);
+
+    /* 4) العنوان + خرائط جوجل */
+    const a = d.address || {};
+    if (a.text || a.mapsUrl) {
+      const mapsUrl = safeUrl(a.mapsUrl) ||
+        "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.text || d.name || "");
+      const card = el("section", { class: "card" }, [el("h2", { text: "📍 العنوان" })]);
+      if (a.text) card.appendChild(el("p", { class: "address-text", text: a.text }));
+      card.appendChild(el("a", { class: "btn btn-map", href: mapsUrl, external: true, text: "🗺️ افتح على خرائط جوجل" }));
+      app.appendChild(card);
+    }
+
+    /* 5) المنيو — بيظهر بس لو فيه صور أو أصناف */
+    const m = d.menu || {};
+    const images = (m.images || []).filter(Boolean);
+    const cats = (m.categories || []).filter(c => c && (c.items || []).length);
+    if (images.length || cats.length) {
+      const card = el("section", { class: "card" }, [el("h2", { text: "🍽️ " + (m.title || "المنيو") })]);
+
+      if (images.length) {
+        const gallery = el("div", { class: "menu-gallery" });
+        images.forEach(src => {
+          const img = el("img");
+          img.src = src; img.alt = "المنيو"; img.loading = "lazy";
+          gallery.appendChild(el("a", { href: src, external: true }, [img]));
+        });
+        card.appendChild(gallery);
+      }
+
+      cats.forEach(c => {
+        const box = el("div", { class: "menu-cat" }, [el("h3", { text: c.name || "" })]);
+        c.items.forEach(it => {
+          const left = el("div", {}, [el("div", { class: "item-name", text: it.name || "" })]);
+          if (it.description) left.appendChild(el("div", { class: "item-desc", text: it.description }));
+          const row = el("div", { class: "item" }, [left]);
+          if (it.price != null && it.price !== "") {
+            row.appendChild(el("div", { class: "item-price", text: it.price + " " + (m.currency || "") }));
+          }
+          box.appendChild(row);
+        });
+        card.appendChild(box);
+      });
+      app.appendChild(card);
+    }
+  }
+
+  fetch("data.json", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(() => {
+      app.textContent = "";
+      app.appendChild(el("p", { class: "error", text: "تعذر تحميل البيانات. اتأكد إن data.json موجود وصيغته سليمة." }));
+    });
+})();
+</script>
+</body>
+</html>
